@@ -36,7 +36,9 @@
     "nobleroom.imweb.me",
     "nobleroom.shop",
     "gugupro.imweb.me",
-    "gugupro.shop",    	
+    "gugupro.shop",  
+    "qpfmtldpf1.imweb.me",
+    "verciel.shop", 
 
     
     "emahdzmf.imweb.me",
