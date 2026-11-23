@@ -39,6 +39,8 @@
     "gugupro.shop",  
     "qpfmtldpf1.imweb.me",
     "verciel.shop", 
+    "roviere1.imweb.me",
+    "roviere.shop", 
 
     
     "emahdzmf.imweb.me",
