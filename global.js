@@ -41,6 +41,8 @@
     "verciel.shop", 
     "roviere1.imweb.me",
     "roviere.shop", 
+    "freshrepl1.imweb.me",
+    "freshrepl.shop", 
 
     
     "emahdzmf.imweb.me",
