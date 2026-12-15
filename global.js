@@ -3,7 +3,7 @@
  * CARD SURCHARGE VERSION: MARU.pay final amount +6.5%
  * Fix:
  *  - amount: ONLY from "총 주문금액" row (span next to label)
- *  - hide bank account/depositor blocks when CREDIT selected
+ *  - hide account and depositor blocks for both payment methods
  *  - itemName 제한: 20자 + UTF-8 55byte (avoid ITEM_NAME length error)
  *  - ✅ 배송정보 "수령인" → 영수증 구매자명(PURCHASER) 매핑
  *      · 수령인이 비어있으면 주문자명 fallback
@@ -485,8 +485,8 @@
         .pay-guide-red { color:#e60000; font-weight:700; }
         .pay-guide-blue { color:#0066ff; font-weight:700; }
         .fnt-bank-hidden { display:none !important; }
-        .pay-method-custom:not(.fnt-bank-selected) #fnt-depositor-area { display:none !important; }
-        .pay-method-custom.fnt-bank-selected #fnt-depositor-area { display:block; }
+        .pay-method-custom #fnt-depositor-area { display:none !important; }
+
       `;
       (document.head || document.documentElement).appendChild(style);
     }
@@ -519,9 +519,9 @@
 
     function syncBankVisibility() {
       const {fieldset, depositor} = bankContainers();
-      const isBank = selectedMethod === "BANK";
+
       const ui = document.querySelector(".pay-method-custom");
-      if (ui) ui.classList.toggle("fnt-bank-selected", isBank);
+
       // 원본 필드셋을 감추더라도 실제 radio는 DOM에 보존한다.
       if (fieldset) fieldset.classList.add("fnt-bank-hidden");
       if (depositor) {
@@ -529,7 +529,7 @@
           const area = ui.querySelector("#fnt-depositor-area");
           if (area) area.appendChild(depositor);
         }
-        depositor.classList.toggle("fnt-bank-hidden", !isBank);
+        depositor.classList.add("fnt-bank-hidden");
       }
     }
 
